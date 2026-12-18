@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: pink;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b4bc4;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            background: #f5f3ff;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #6c5ce7;
+        }
+
+        .question p {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .option {
+            display: block;
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background: #e8e5ff;
+            border-color: #6c5ce7;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #6c5ce7;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #4834d4;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            color: #2d3436;
+            background: #e8f8f0;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Quiz Application</h1>
+    <p class="subtitle">Test Your Knowledge!</p>
+
+    <div id="quiz"></div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+
+const quizData = [
+
+    {
+        question: "1. What does HTML stand for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Tech Modern Language",
+            "Hyper Transfer Language",
+            "None"
+        ],
+        answer: "Hyper Text Markup Language"
+    },
+
+    {
+        question: "2. Which language is used for styling web pages?",
+        options: ["HTML", "CSS", "Java", "Python"],
+        answer: "CSS"
+    },
+
+    {
+        question: "3. Which language makes web pages interactive?",
+        options: ["HTML", "CSS", "JavaScript", "SQL"],
+        answer: "JavaScript"
+    },
+
+    {
+        question: "4. Which tag is used to insert an image?",
+        options: ["<image>", "<img>", "<pic>", "<src>"],
+        answer: "<img>"
+    },
+
+    {
+        question: "5. Which symbol is used for an ID selector in CSS?",
+        options: [".", "#", "*", "$"],
+        answer: "#"
+    },
+
+    {
+        question: "6. Which property is used to change the background color?",
+        options: [
+            "bgcolor",
+            "background-color",
+            "color-background"
+        ],
+        answer: "background-color"
+    },
+
+    {
+        question: "7. Which CSS property is used to make text bold?",
+        options: [
+            "font-style",
+            "text-bold",
+            "font-weight"
+        ],
+        answer: "font-weight"
+    },
+
+    {
+        question: "8. Which keyword is used to declare a variable in JavaScript?",
+        options: ["variable", "var", "declare"],
+        answer: "var"
+    },
+
+    {
+        question: "9. Which language is mainly used to make web pages interactive?",
+        options: ["JavaScript", "SQL", "HTML"],
+        answer: "JavaScript"
+    },
+
+    {
+        question: "10. Which method is used to select an HTML element by its ID?",
+        options: [
+            "getById()",
+            "getElementById()",
+            "getElement()"
+        ],
+        answer: "getElementById()"
+    }
+
+];
+
+// Task 1: Display Questions
+function loadQuiz() {
+
+    let quizDiv = document.getElementById("quiz");
+
+    quizData.forEach((q, index) => {
+
+        let questionHTML = `
+            <div class="question">
+                <p>${q.question}</p>
+        `;
+
+        q.options.forEach(option => {
+
+            questionHTML += `
+                <label class="option">
+                    <input type="radio"
+                    name="q${index}"
+                    value="${option}">
+                    ${option}
+                </label>
+            `;
+
+        });
+
+        questionHTML += `</div>`;
+
+        quizDiv.innerHTML += questionHTML;
+
+    });
+}
+function submitQuiz() {
+
+    let score = 0;
+
+    quizData.forEach((q, index) => {
+
+        let selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (selected && selected.value === q.answer) {
+            score++;
+        }
+
+    });
+
+    let percentage = (score / quizData.length) * 100;
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / " + quizData.length +
+        "<br>Percentage: " + percentage + "%" +
+        "<br>" + (percentage >= 60 ?
+        "🎉 Congratulations! Good Job!" :
+        "Keep Practicing! 👍");
+
+}
+loadQuiz();
+
+</script>
+</body>
+</html>
